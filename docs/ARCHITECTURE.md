@@ -761,7 +761,9 @@ without a window:
 
 Forgejo Actions, in `.forgejo/workflows/`. Three files:
 
-- **`ci.yml`** — every push and PR. Lanes: `fmt`, `clippy` (both
+- **`ci.yml`** — every PR, every release tag and a weekly schedule
+  (nothing after a merge: a PR must be up to date to merge, so its run
+  already tested what lands). Lanes: `fmt`, `clippy` (both
   feature edges, `-D warnings`), `test` across
   `{default, --all-features, --no-default-features}`, `stress`,
   `docs` (rustdoc with `-D warnings`, plus the docs gate below),
@@ -769,7 +771,7 @@ Forgejo Actions, in `.forgejo/workflows/`. Three files:
   `stable-latest`, `cli-smoke` (`scripts/cli-smoke.sh`, rootless),
   `tree-sitter` (grammar conformance against every example) and
   `fuzz`.
-- **`integration.yml`** — the root-gated suite, on a self-hosted
+- **`integration.yml`** — every PR. The root-gated suite, on a self-hosted
   runner with `CAP_NET_ADMIN` + `CAP_SYS_ADMIN`, then the daemon's
   end-to-end test and the desktop app's against real labs. These tests
   really create namespaces.

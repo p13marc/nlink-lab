@@ -39,8 +39,8 @@ jobs:
           test "$v" = "$RELEASE_TAG" || { echo "::error::Cargo.toml version $v != tag $RELEASE_TAG"; exit 1; }
       - name: Require a green CI run for the tagged commit
         # A tag used to release with red fmt/clippy/test/deny (issue #53).
-        # ci.yml runs on the push that carried the commit; wait for its
-        # jobs and refuse on any failure.
+        # ci.yml runs on the release-tag push (since 2026-11-21 it no longer
+        # runs after a merge); wait for its jobs and refuse on any failure.
         #
         # `fuzz` is excluded explicitly. It is `continue-on-error: true` in
         # ci.yml, i.e. non-blocking by design, and it only runs on

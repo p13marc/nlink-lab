@@ -3,8 +3,14 @@ name: Integration
 # on the runner VM (myserver docs/vm-runner.md).
 on:
   workflow_dispatch:
-  push:
-    branches: [main, master]
+  # On PRs since 2026-11-21, like nlink's and netring's integration lanes,
+  # and no longer after a merge. Branch protection blocks merging a PR that
+  # is behind its base, so the PR run tests the exact tree that lands. The
+  # post-merge run was mostly lost anyway: the next merge cancelled 67 of
+  # its 91 runs between 2026-09-21 and 2026-11-21. myserver:
+  # docs/services/ci-templates/README.md §No second run after a merge.
+  pull_request:
+    paths-ignore: ['LICENSE*']
 
 concurrency:
   group: integration-${{ github.ref }}

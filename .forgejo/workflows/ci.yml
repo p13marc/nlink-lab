@@ -287,7 +287,7 @@ jobs:
           for t in fuzz_lex fuzz_parse fuzz_roundtrip; do
             cargo +nightly fuzz run --target "$host" "$t" -- -max_total_time=90 -timeout=10
           done
-      - uses: https://data.forgejo.org/actions/upload-artifact@v4
+      - uses: https://data.forgejo.org/actions/upload-artifact@v7.0.2
         if: failure()
         with:
           name: fuzz-artifacts

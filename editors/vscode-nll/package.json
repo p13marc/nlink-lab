@@ -58,6 +58,6 @@
     "onLanguage:nll"
   ],
   "dependencies": {
-    "vscode-languageclient": "^9.0.1"
+    "vscode-languageclient": "^12.0.0"
   }
 }

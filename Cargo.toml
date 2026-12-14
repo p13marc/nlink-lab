@@ -52,8 +52,8 @@ zenoh = { version = "1.10", features = ["unstable"] }
 zenoh-ext = "1.10"
 
 # Networking
-nlink = { version = "0.33.0", features = ["full"] }
-netring = "0.30"
+nlink = { version = "0.34.0", features = ["full"] }
+netring = "0.32"
 
 # Workspace crates
 nlink-lab = { path = "crates/nlink-lab" }

@@ -36,9 +36,9 @@ clap = { workspace = true }
 serde = { workspace = true }
 toml = { workspace = true }
 # file dialogs through the XDG desktop portal (the flatpak's way out)
-rfd = "0.17"
+rfd = "0.18"
 # PNG export: the SVG export, rasterised
-resvg = "0.48"
+resvg = "0.51"
 
 [dev-dependencies]
 iced_test = "0.14"

@@ -53,7 +53,7 @@ jobs:
       # namespaces; the package's host service must not compete for them.
       - run: sudo systemctl disable --now frr 2>/dev/null || true
       - uses: https://github.com/dtolnay/rust-toolchain@stable
-      - uses: https://github.com/Swatinem/rust-cache@v2.9.2
+      - uses: https://github.com/Swatinem/rust-cache@v2.9.3
         with:
           key: integration
           cache-targets: false

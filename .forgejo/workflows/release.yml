@@ -66,7 +66,7 @@ jobs:
           done
           echo "::error::no complete green ci.yml run for $RELEASE_SHA after 30 minutes"; exit 1
       - uses: https://github.com/dtolnay/rust-toolchain@stable
-      - uses: https://github.com/Swatinem/rust-cache@v2.9.2
+      - uses: https://github.com/Swatinem/rust-cache@v2.9.3
         with:
           key: release
           cache-targets: false
